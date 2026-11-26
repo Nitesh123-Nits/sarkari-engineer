@@ -241,6 +241,17 @@ def build_feeds(cfg, jobs):
         f'<link>{base}/</link><description>{esc(cfg["tagline"])}</description>{items}</channel></rss>', encoding="utf-8")
 
 
+def mirror_to_root():
+    """Copy the built site to the repo root too, so GitHub Pages works whether
+    the source is set to /docs or to (root)."""
+    for name in ["index.html", "about.html", "privacy.html", "disclaimer.html", "contact.html",
+                 "feed.xml", "sitemap.xml", "robots.txt", ".nojekyll"]:
+        shutil.copy2(OUT / name, ROOT / name)
+    if (ROOT / "jobs").exists():
+        shutil.rmtree(ROOT / "jobs")
+    shutil.copytree(OUT / "jobs", ROOT / "jobs")
+
+
 def main():
     cfg, jobs = load()
     errors = validate(jobs)
@@ -257,6 +268,7 @@ def main():
         build_job(cfg, j)
     build_static(cfg)
     build_feeds(cfg, jobs)
+    mirror_to_root()
     print(f"Built {len(jobs)} listings into {OUT}")
 
 

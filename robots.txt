@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nitesh123-nits.github.io/sarkari-engineer/sitemap.xml
